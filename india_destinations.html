@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>India Destinations</title>
+<style>
+
+body { 
+    font-family: Arial; 
+    margin:0; 
+    padding:0;
+    background-image:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+}
+
+.logo{
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.btn{
+    padding:8px 15px;
+    border:none;
+    border-radius:6px;
+    background:orange;
+    color:white;
+    cursor:pointer;
+    margin-left:10px;
+}
+
+.container { max-width:1200px; margin:auto; padding:20px;}
+h1 { text-align:center; margin-bottom:30px; color:white;}
+.cards { display:grid; grid-template-columns: repeat(auto-fill, minmax(250px,1fr)); gap:20px;}
+.card { background:white; border-radius:10px; box-shadow:0 4px 6px rgba(0,0,0,0.1); cursor:pointer; overflow:hidden; transition: transform 0.2s;}
+.card:hover { transform: scale(1.05);}
+.card img { width:100%; height:150px; object-fit:cover;}
+.card-content { padding:15px;}
+.card-content h3 { margin:0 0 10px;}
+.card-content p { margin:0; color:#555;}
+
+/* Modal / Top Destinations */
+#topModal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:1000;}
+.modal-content { background:white; padding:20px; border-radius:10px; width:80%; max-width:700px; position:relative; max-height:80%; overflow-y:auto;}
+.close-btn { position:absolute; top:10px; right:15px; font-size:22px; cursor:pointer; }
+.top-cards { display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:15px; margin-top:20px;}
+.top-card img { width:100%; height:120px; object-fit:cover;}
+.top-card { background:#f0f0f0; border-radius:8px; cursor:pointer; padding:10px; text-align:center; transition: transform 0.2s;}
+.top-card:hover { transform: scale(1.05);}
+
+</style>
+</head>
+<body>
+
+
+<div class="header">
+    <div class="logo">FestJourney</div>
+
+    <div>
+        <button class="btn" onclick="history.back()">Back</button>
+        <a href="/help/">
+            <button class="btn">Help</button>
+        </a>
+    </div>
+</div>
+
+<div class="container">
+    <h1>India Destinations</h1>
+    <div class="cards">
+        {% for dest in destinations %}
+        <div class="card" onclick="showTopDestinations({{ dest.id }}, '{{ dest.name }}')">
+            <img src="{{ dest.image }}" alt="{{ dest.name }}">
+            <div class="card-content">
+                <h3>{{ dest.name }}</h3>
+                <p>{{ dest.description|truncatechars:50 }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+<div id="topModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeTopModal()">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <div id="topList" class="top-cards"></div>
+    </div>
+</div>
+
+<script>
+function showTopDestinations(destId, destName) {
+    document.getElementById('modalTitle').innerText = "Top Destinations in " + destName;
+    document.getElementById('topList').innerHTML = "";
+
+    fetch(`/api/top_destinations/${destId}/`)
+    .then(response => response.json())
+    .then(data => {
+        data.forEach(top => {
+            let div = document.createElement('div');
+            div.className = 'top-card';
+            div.innerHTML = `
+                <img src="${top.image}" alt="${top.name}">
+                <h4>${top.name}</h4>
+                <p>${top.description.substring(0,50)}...</p>
+            `;
+            div.onclick = () => {
+    window.location.href = "{% url 'budget_trip' %}";
+};
+            document.getElementById('topList').appendChild(div);
+        });
+        document.getElementById('topModal').style.display = 'flex';
+    });
+}
+
+function closeTopModal() {
+    document.getElementById('topModal').style.display = 'none';
+}
+</script>
+
+</body>
+</html>

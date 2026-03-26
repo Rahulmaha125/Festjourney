@@ -1,0 +1,132 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f2f6ff;
+    color: #222;
+}
+
+
+.navbar {
+    background: #ffffff;
+    padding: 10px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: 600;
+    color: #0057ff;
+}
+
+.nav-links a {
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 15px;
+    color: #30c24d;
+}
+
+.btn-logout {
+    background: #ff3333;
+    padding: 6px 14px;
+    color: white !important;
+    border-radius: 6px;
+}
+
+.nav-toggle {
+    display: none;
+    font-size: 24px;
+    background: none;
+    border: none;
+}
+
+
+.dashboard {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.dashboard h1 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.subtitle {
+    margin-top: 6px;
+    font-size: 16px;
+    color: #444;
+}
+
+
+.dash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.dash-card {
+    display: block;
+    background: white;
+    padding: 30px 20px;
+    border-radius: 16px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.25s ease;
+    cursor: pointer;
+    color: #222;
+}
+
+.dash-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.dash-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+
+@media(max-width:768px){
+    .nav-links { display: none; }
+
+    .nav-toggle{
+        display: block;
+    }
+}
+
+
+
+
+
+   

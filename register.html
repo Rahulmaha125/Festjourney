@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FestJourney — Registration</title>
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+
+    <style>
+        body {
+            background-image: url("{% static 'images/bg13.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        
+    </style>
+</head>
+<body>
+
+
+<header class="navbar">
+    <div class="container nav-inner">
+        <div class="brand">
+            <a href="{% url 'home' %}">FestJourney</a>
+        </div>
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'login' %}">Login</a>
+        </nav>
+    </div>
+</header>
+
+
+<section class="form-section">
+    <div class="form-box">
+        <h2>खाते तयार करा</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="full_name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Mobile Number</label>
+                <input type="text" name="mobile" maxlength="10" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirm_password" name="confirm_password" required>
+            </div>
+
+            <button type="submit" class="btn-primary">Register</button>
+
+            <p class="login-text">
+                आधीच खाते आहे? <a href="{% url 'login' %}">Login करा</a>
+            </p>
+
+        </form>
+    </div>
+</section>
+
+<script src="{% static 'js/register.js' %}"></script>
+</body>
+</html>

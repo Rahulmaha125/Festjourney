@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मदत केंद्र</title>
+    <link rel="stylesheet" href="{% static 'css/help.css' %}">
+</head>
+
+<body>
+
+<section class="help-hero">
+    <h1>मदत केंद्र 🆘</h1>
+    <p>आपत्कालीन सेवा • आरोग्य • प्रवास मदत</p>
+</section>
+
+<div class="card-container">
+
+    <div class="help-card police" onclick="findHelp('police')">
+        <span>👮</span>
+        <h3>पोलीस स्टेशन</h3>
+        <p>जवळचे पोलीस स्टेशन शोधा</p>
+    </div>
+
+    <div class="help-card hospital" onclick="findHelp('hospital')">
+        <span>🏥</span>
+        <h3>रुग्णालय</h3>
+        <p>जवळचे हॉस्पिटल शोधा</p>
+    </div>
+
+    <div class="help-card petrol" onclick="findHelp('fuel')">
+        <span>⛽</span>
+        <h3>Petrol Pump</h3>
+        <p>जवळचा पेट्रोल पंप</p>
+    </div>
+
+</div>
+
+<div id="results"></div>
+
+<div class="ai-box" id="aiBox"></div>
+
+<div class="sos-bar">
+    <button id="callBtn">📞 Call</button>
+</div>
+
+<script src="{% static 'js/help.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <title>About FestJourney</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+   <link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+</head>
+<body>
+
+<section class="about-section">
+    <h1 class="title">🌍 About FestJourney</h1>
+    <p class="subtitle">Realtime smart planning for a safe & joyful festival journey</p>
+
+    <div class="card-grid">
+
+       
+        <div class="card">
+            <i class="fa-solid fa-route card-icon"></i>
+            <h3>FestJourney म्हणजे काय?</h3>
+
+            <p class="short">
+                FestJourney हे realtime festival travel planning platform आहे.
+            </p>
+
+            <p class="long">
+                FestJourney हे एक advanced realtime festival travel platform आहे
+                जे user च्या current location वर आधारित live routes, nearby
+                services आणि smart planning provide करतं.
+            </p>
+
+            <button class="toggle-btn">Read more</button>
+        </div>
+
+        
+        <div class="card">
+            <i class="fa-solid fa-gears card-icon"></i>
+            <h3>Working Flow</h3>
+
+            <p class="short">
+                App location घेतं आणि लगेच smart suggestions देतं.
+            </p>
+
+            <p class="long">
+                App realtime location detect करतं → live routes calculate होतात →
+                nearby hotels, hospitals, emergency services दिसतात →
+                festival timing आणि budget dynamically suggest होतो.
+            </p>
+
+            <button class="toggle-btn">Read more</button>
+        </div>
+
+        
+        <div class="card">
+            <i class="fa-solid fa-circle-question card-icon"></i>
+            <h3>हा platform का वापरायचा?</h3>
+
+            <p class="short">
+                Planning confusion कमी करण्यासाठी.
+            </p>
+
+            <p class="long">
+                FestJourney वापरल्यामुळे चुकीचे routes टाळता येतात,
+                वेळ आणि खर्च वाचतो, emergency मध्ये पटकन मदत मिळते
+                आणि festival journey stress-free होते.
+            </p>
+
+            <button class="toggle-btn">Read more</button>
+        </div>
+
+        
+        <div class="card highlight">
+            <i class="fa-solid fa-bolt card-icon"></i>
+            <h3>FestJourney ची Uniqueness</h3>
+
+            <p class="short">
+                Realtime data हीच खरी ताकद.
+            </p>
+
+            <p class="long">
+                FestJourney static माहितीवर काम करत नाही.
+                Realtime location tracking, dynamic routes,
+                Explorer + Budget Planner combo आणि
+                safety-first approach यामुळे हे app इतरांपेक्षा वेगळं आहे.
+            </p>
+
+            <button class="toggle-btn">Read more</button>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    document.querySelectorAll(".toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const card = btn.parentElement;
+            card.classList.toggle("open");
+            btn.innerText = card.classList.contains("open") ? "Show less" : "Read more";
+        });
+    });
+</script>
+
+</body>
+</html>

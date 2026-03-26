@@ -1,0 +1,142 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FestJourney — Adventure & Festival Planner</title>
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    
+    <header class="navbar">
+        <div class="container nav-inner"> <div class="brand">
+             <a href="{% url 'home' %}">FestJourney</a>
+             <a>RTm</a>
+             </div>
+
+
+            <nav class="nav-links" id="navMenu">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="#features">Features</a>
+                <a href="{% url 'register' %}" class="btn-primary">Start Trip</a>
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            </nav>
+
+            <button class="nav-toggle" id="navToggle">☰</button>
+        </div>
+    </header>
+
+    
+    <section class="hero">
+        <div class="slideshow" id="slideshow">
+            <div class="slide" style="background-image: url('{% static 'images/bg1.jpg' %}');"></div>
+            <div class="slide" style="background-image: url('{% static 'images/bg2.jpg' %}');"></div>
+            <div class="slide" style="background-image: url('{% static 'images/bg3.jpg' %}');"></div>
+        </div>
+
+        <div class="hero-content container">
+            <h1>FestJourney — तुमचा Adventure & Festival Guide</h1>
+            <h2>"तुमचा प्रवास — आता अधिक स्मार्ट आणि अनुभवपूर्ण"</h2>
+            <h3>Real-Time मार्गदर्शन</h3>
+            
+            
+
+            <div class="hero-cta">
+                <a href="{% url 'register' %}" class="btn-primary large">Start Trip</a>
+                
+            </div>
+        </div>
+    </section>
+
+    <div class="spacer"></div>
+
+    
+    <section id="about" class="about container">
+        <h2>FestJourney काय करते?</h2>
+        <p>FestJourney हे एक स्मार्ट अॅडव्हेंचर आणि फेस्टिव्हल प्लॅनिंग प्लॅटफॉर्म आहे,
+             जे वापरकर्त्यांना जवळपासची अॅडव्हेंचर ठिकाणे, येणारे सण-उत्सव, प्रवास मार्ग आणि ट्रिपसाठी लागणारी महत्वाची माहिती — हे सर्व एका ठिकाणी उपलब्ध करून देते.
+
+हे अॅप वापरकर्त्यांच्या बजेट, लोकेशन आणि आवडींनुसार वैयक्तिक ट्रॅव्हल सूचनाही देते, ज्यामुळे त्यांचा प्रवास अधिक सोपा, सुरक्षित आणि आनंददायी होतो.</p>
+    </section>
+
+    <hr class="divider">
+
+    
+    <section id="features" class="features container">
+        <h2>मुख्य फिचर्स</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>बजेट-आधारित Trip</h3>
+                <p>खाणे, प्रवास, राहणे व activities — सर्व budget-based सुझवले जातील.</p>
+            </div>
+
+            <div class="card">
+                <h3>सध्याच्या स्थानानुसार</h3>
+                <p>तुमच्यापासून जवळचे adventure spots आणि festivals ओळखले जातात.</p>
+            </div>
+
+            <div class="card">
+                <h3>Smart GPS Map</h3>
+                <p>Dynamic route, popups आणि trip summary एका interactive map वर.</p>
+            </div>
+
+            <div class="card">
+                <h3>Live Popups</h3>
+                <p>प्रवासादरम्यान location-based suggestions आपोआप दिसतात.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="spacer-large"></div>
+
+    
+    <section class="cta-strip">
+        <div class="container cta-inner">
+            <h3>तुमचा पुढचा Adventure प्लॅन करायला तयार आहात का?</h3>
+           
+            <a href="{% url 'india_destinations' %}" class="btn-primary">Start Now</a>
+        </div>
+    </section>
+
+    
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-col">
+                <h4>FestJourney</h4>
+                <p>Adventure • Festivals • Smart Planning</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Links</h4>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="#features">Features</a>
+                <a href="{% url 'login' %}">Login</a>
+               
+                <a href="{% url 'help' %}">Help</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>Email: support@festjourney.com</p>
+                <p>Phone: +91-8329922350</p>
+                <p>Phone: +91-8624966002</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© {{ year }} FestJourney. All rights reserved. ❤️</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

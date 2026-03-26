@@ -1,0 +1,222 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FestJourney Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+    <style>
+        body {
+            background-image: url("{% static 'images/dashboard11.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+       
+        .menu-dropdown { position: relative; display: inline-block; }
+        .menu-btn {
+            background: #3498db;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: none;
+        }
+        .menu-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: white;
+            margin-top: 10px;
+            min-width: 150px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .menu-content a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: #333;
+            border-bottom: 1px solid #eee;
+        }
+        .menu-content a:hover { background: #f2f2f2; }
+
+        
+
+        .fj-section {
+            background: transparent; 
+            padding: 120px 20px;
+        }
+
+        .fj-container {
+            max-width: 1100px;
+            margin: auto;
+            text-align: center;
+            background: transparent;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s ease;
+        }
+
+        .fj-container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fj-title {
+            font-size: 40px;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .fj-text {
+            font-size: 18px;
+            color: #f1f5f9;
+            line-height: 1.9;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        
+
+        .fj-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 70px;
+        }
+
+        .fj-step {
+            background: #ffffff;   
+            padding: 30px;
+            border-radius: 14px;
+            color: #111827;
+        }
+
+        
+
+        footer {
+            background: #0f172a;
+            padding: 30px;
+            text-align: center;
+            color: #f5e1cb;
+        }
+
+        footer a {
+            color: #38bdf8;
+            margin: 0 10px;
+            font-size: 20px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<header class="navbar">
+    <div class="container nav-inner">
+        <h2 class="brand">FestJourney RTm</h2>
+
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+
+            <div class="menu-dropdown">
+                <button class="menu-btn">Menu ▾</button>
+                <div class="menu-content" id="menuBox">
+                    
+                    
+                    <a href="{% url 'help' %}">Help</a>
+                    <a href="{% url 'budget_trip' %}">search budget trip</a>
+                </div>
+            </div>
+
+            <a href="{% url 'logout' %}" class="btn-logout">Logout</a>
+        </nav>
+    </div>
+</header>
+
+
+<section class="dashboard container">
+    <h1>Welcome, {{ user.username }} 👋</h1>
+    <p class="subtitle">Choose how you want to explore your next adventure</p>
+
+    <div class="dash-grid">
+        <a href="{% url 'india_destinations' %}" class="dash-card">
+            <div class="icon">💰</div>
+            <h3>Budget-Based Trip</h3>
+            <p>तुमच्या बजेटनुसार संपूर्ण RealTime trip plan.
+                 FestJourney budget, location आणि days नुसार smart trip plan करून देतो.
+    Budget-based feature मुळे खर्च control मध्ये ठेवून best routes आणि places मिळतात.
+            </p>
+            
+        </a>
+
+        <a href="{% url 'explorer' %}" class="dash-card">
+            <div class="icon">📍</div>
+            <h3>Current Location Explorer</h3>
+            <p> Current Location Explorer GPS वापरून real-time जवळचे forts, adventure places, food आणि festivals दाखवतो.
+    Route, distance आणि map support मुळे लगेच explore करणे सोपं आणि fun होते..</p>
+        </a>
+    </div>
+</section>
+
+
+<section class="fj-section">
+    <div class="fj-container" id="fjInfo">
+
+        <h2 class="fj-title">✨ About FestJourney ✨</h2>
+
+        <p class="fj-text">
+             FestJourney हे smart travel platform आहे जे Indian आणि foreign travelers
+            दोघांसाठी तयार केलेलं आहे. Budget, location आणि time नुसार personalized
+            trips plan करण्यात मदत करतं. Local culture, forts, festivals, food आणि
+            adventure सहज explore करता येतात. India visit करणाऱ्या foreign tourists
+            साठी simple, guided आणि safe travel experience देणं हे FestJourney चं aim आहे.
+        </p>
+
+        <div class="fj-steps">
+            <div class="fj-step">
+                📍 <b>Step 1</b><br>GPS allow करा किंवा destination select करा
+            </div>
+            <div class="fj-step">
+                🗺️ <b>Step 2</b><br>Route, travel mode आणि days निवडा
+            </div>
+            <div class="fj-step">
+                📄 <b>Step 3</b><br>Places explore करा आणि PDF download करा
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<footer>
+    <p>© 2026 FestJourney RTm</p>
+     <p>Made with ❤️ in INDIA Maharashtra</p>
+    <a href="#">Instagram</a>
+    <a href="#">GitHub</a>
+</footer>
+
+
+<script>
+   
+    document.querySelector(".menu-btn").onclick = () => {
+        menuBox.style.display = menuBox.style.display === "block" ? "none" : "block";
+    };
+
+    
+    window.addEventListener("scroll", () => {
+        const info = document.getElementById("fjInfo");
+        if (info.getBoundingClientRect().top < window.innerHeight - 100) {
+            info.classList.add("show");
+        }
+    });
+</script>
+
+</body>
+</html>

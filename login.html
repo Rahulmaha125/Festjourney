@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — FestJourney</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <style>
+        body {
+            background-image: url("{% static 'images/bg4.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-box">
+
+            <h2 class="title">Login</h2>
+            <p class="subtitle">तुमच्या खात्यात लॉगिन करा</p>
+
+            
+            {% if messages %}
+                {% for m in messages %}
+                    <div class="alert">{{ m }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" id="loginForm">
+                {% csrf_token %}
+
+                <div class="input-group">
+                    <label>ईमेल</label>
+                    <input type="email" name="email" id="email" placeholder="तुमचा ईमेल लिहा">
+                </div>
+
+                <div class="input-group">
+                    <label>पासवर्ड</label>
+                    <div class="password-wrap">
+                        <input type="password" name="password" id="password" placeholder="पासवर्ड लिहा">
+                        <span class="toggle" id="togglePassword">👁</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Login</button>
+
+                <p class="bottom-text">
+                    खाते नाही? <a href="{% url 'register' %}">Register करा</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+<script src="{% static 'js/login.js' %}"></script>
+</body>
+</html>

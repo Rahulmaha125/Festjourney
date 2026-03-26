@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/budget.css' %}">
+
+<div class="budget-page">   
+    <div class="budget-container">
+        <h2>Smart Trip Budget Planner</h2>
+
+        <input id="destination" placeholder="Destination">
+        <input id="budget" type="number" placeholder="Total Budget">
+        <input id="days" type="number" placeholder="Days">
+        <input id="persons" type="number" placeholder="Persons">
+
+        <select id="mode">
+            <option value="car">Car</option>
+            <option value="bike">Bike</option>
+            <option value="bus">Bus</option>
+        </select>
+
+        <button type="button" onclick="generateRoutes()">Generate Routes</button>
+
+        <div id="routes"></div>
+
+        <button id="planBtn" style="display:none;" onclick="generatePlan()">
+            Download Planning PDF
+        </button>
+    </div>
+</div>
+
+<script src="{% static 'js/budget.js' %}"></script>
+{% endblock %}

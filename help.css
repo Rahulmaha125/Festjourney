@@ -1,0 +1,74 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f4f7fb;
+}
+
+.help-hero {
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
+
+.help-card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.help-card:hover {
+    transform: translateY(-10px);
+}
+
+.police { border-top: 5px solid #3f51b5; }
+.hospital { border-top: 5px solid #e53935; }
+.petrol { border-top: 5px solid #009688; }
+
+#results {
+    padding: 20px;
+}
+
+.result-card {
+    background: white;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.ai-box {
+    background: #2e7d32;
+    color: white;
+    margin: 20px;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.sos-bar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.sos-bar button {
+    background: red;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+}
